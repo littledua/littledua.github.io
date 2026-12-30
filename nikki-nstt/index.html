@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikki Diary chuyển nhà mới</title>
+<link rel="canonical" href="https://nikki-diary.pages.dev/">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #FFFEFB; color: #2A2F3A; font: 16px/1.5 Nunito, system-ui, sans-serif; }
+main { box-sizing: border-box; width: min(92vw, 380px); padding: 26px 20px; text-align: center; background: #fff; border: 2px solid #286E9B; border-radius: 18px; }
+h1 { margin: 0 0 6px; font-size: 1.25rem; } p { margin: 0; color: #5F6672; }
+a { display: inline-block; margin-top: 16px; padding: 11px 20px; border-radius: 12px; background: #7BBFEC; color: #1D3A52; font-weight: 700; text-decoration: none; }
+@media (prefers-color-scheme: dark) { body { background: #191C22; color: #E8EAEE; } main { background: #242932; } p { color: #A9B0BC; } }
+</style>
+</head>
+<body>
+<main><h1>Nikki Diary chuyển nhà mới</h1><p id="noi">Đang mang tủ đồ của bạn sang…</p><a id="di" href="https://nikki-diary.pages.dev/" hidden>Qua nhà mới</a></main>
+<noscript><a href="https://nikki-diary.pages.dev/">Qua nhà mới</a></noscript>
+<script>
+/* Link cũ → nhà mới. Đồ trên máy đi kèm sau dấu # nên không gửi lên máy chủ nào. KHÔNG mang mã GitHub và bộ nhớ tạm. */
+(function () {
+  var NHA = 'https://nikki-diary.pages.dev/', thu = /[?&]thu\b/.test(location.search), den = location.hash.replace(/^#/, ''), BO = { ghtok: 1, adTab: 1, chu: 1, avAnh: 1, hsNguoi: 1, hoSo: 1, cfThu: 1, statTest: 1 }, d = {}, co = 0;
+  function di(m) { var u = m ? NHA + 'nha' + (thu ? '?xem=thu' : '') + '#' + m + '&' + encodeURIComponent(den) : NHA + (thu ? '?xem=thu' : '') + (den ? '#' + den : ''), a = document.getElementById('di'); a.href = u; location.replace(u);
+    setTimeout(function () { a.hidden = false; document.getElementById('noi').textContent = 'Bấm nút dưới để qua nhà mới, tủ đồ trên máy này được mang theo.'; }, 4000); }
+  function ma(b) { for (var s = '', i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  try {
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i), t = k.slice(5); if (k.slice(0, 5) === 'nstt.' && !BO[t]) { d[t] = localStorage.getItem(k); co = 1; } }
+    localStorage.removeItem('nstt.ghtok'); /* mã GitHub không dùng nữa */
+    if (d.sotayCho !== 'true') delete d.stGoc;
+    var w = d.ward && JSON.parse(d.ward); /* mã món xếp tăng dần, chỉ ghi khoảng cách cho ngắn */
+    if (w && w.ids) { var truoc = 0; w.ids = String(w.ids).split(',').map(Number).sort(function (a, b) { return a - b; }).map(function (x) { var y = x - truoc; truoc = x; return y.toString(36); }).join(); d.ward = JSON.stringify(w); }
+    var tu = sessionStorage.getItem('nstt.tu') || document.referrer; if (tu) { d.tu = new URL(tu).hostname; co = 1; }
+    if (!co) return di('');
+    var b = new TextEncoder().encode(JSON.stringify(d));
+    if (window.CompressionStream) new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function (z) { di('1' + ma(new Uint8Array(z))); }, function () { di('0' + ma(b)); });
+    else di('0' + ma(b));
+  } catch (e) { di(''); }
+})();
+</script>
+</body>
+</html>
